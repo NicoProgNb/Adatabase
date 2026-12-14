@@ -48,3 +48,11 @@
 | horodate_debut            | TIMESTAMP | --- | NOT NULL | --- |
 | horodate_fin              | TIMESTAMP | --- | NOT NULL, CHECK (fin > debut) | --- |
 | nb_place_max              | INTEGER | --- | NOT NULL, CHECK (nb_place_max_atelier > 0) | --- |
+
+## Liste des décisions
+
+- "Collecter" est une entité car il a ses propre info (horodate + type)
+- Une seule entité Client associée à collecte et atelier (même source de personne étrangère à l'asso) 
+- Benevole séparé du client car actions différentes (même si un bénévole pourrait être client)
+- Compétences d'un bénévole mis dans un tableau car possibilité de multiples valeurs
+- Dans objet, prix et horodate lié à la mise en vente/recyclage intégré car cela dépend directement de cette entité. 
