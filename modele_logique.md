@@ -15,3 +15,9 @@ objet(`num_objet`, nom, categorie, etat, poids_gramme, statut, prix_indique_cent
 reparation(`id_reparation`, horodate_entree_reparation, horodate_sortie_reparation, reparation_check, #num_objet, #id_benevole)
 
 vente(`id_vente`, horodate_vente, mode_paiement)
+
+## Arbre de dépendance
+
+https://excalidraw.com/#json=lfw7fDt4yyJAYqIw5kOWm,1oDknPyZqvBYv8Fy2plXpw
+
+![image de l'arbre de dépendances](./arbre_dependances.png)
