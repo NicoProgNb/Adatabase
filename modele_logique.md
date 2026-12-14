@@ -2,19 +2,21 @@
 
 ## Modèle Logique
 
-client(`id_client`, nom, tel, adherent, presence_atelier, #id_atelier)
+atelier(`id_atelier`, nom, horodate_debut, horodate_fin, nb_place_max) <!-- R1 -->
 
-collecte(`id_collecte`, type_collecte,horodate_reception, #id_client)
+vente(`id_vente`, horodate_vente, mode_paiement) <!-- R1 -->
 
-atelier(`id_atelier`, nom, horodate_debut, horodate_fin, nb_place_max)
+client(`id_client`, nom, tel, adherent, #id_atelier) <!-- R2 -->
 
-benevole(`id_benevole`, nom, prenom, tel, mail, horodate_entree, competence[], #id_atelier)
+collecte(`id_collecte`, type_collecte,horodate_reception, #id_client) <!-- R2 -->
 
-objet(`num_objet`, nom, categorie, etat, poids_gramme, statut, prix_indique_centime, prix_vendu_ventime, horodate_mise_en_rayon, horodate_recyclage, #id_collecte, #id_vente)
+benevole(`id_benevole`, nom, prenom, tel, mail, horodate_entree, competence[], #id_atelier) <!-- R2 -->
 
-reparation(`id_reparation`, horodate_entree_reparation, horodate_sortie_reparation, reparation_check, #num_objet, #id_benevole)
+objet(`num_objet`, nom, categorie, etat, poids_gramme, statut, prix_indique_centime, prix_vendu_ventime, horodate_mise_en_rayon, horodate_recyclage, #id_collecte, #id_vente) <!-- R2 -->
 
-vente(`id_vente`, horodate_vente, mode_paiement)
+reparation(`id_reparation`, horodate_entree_reparation, horodate_sortie_reparation, reparation_check, #num_objet, #id_benevole) <!-- R2 -->
+
+reserver(`id_client`, `id_atelier`, presence_atelier) <!-- R3 -->
 
 ## Arbre de dépendance
 
