@@ -1,19 +1,20 @@
 -- Combien d'objets avons-nous reçus le mois dernier, et quel poids total ?
-SELECT COUNT(num) AS "qte_objet", SUM(poids_gramme) / 100 AS "poids_kg"
+SELECT COUNT(objet.id) AS "qte_objet", ROUND(SUM(poids_gramme) / 1000.0, 2) AS "poids_kg"
     FROM objet
         JOIN collecte
             ON collecte.id = objet.id_collecte
 WHERE horodate >= CURRENT_TIMESTAMP - INTERVAL '1 month';
 
 -- Quels objets sont actuellement en rayon, et depuis combien de temps ?
-SELECT
-FROM;
+SELECT objet.nom, horodate_mise_en_rayon, AGE(CURRENT_DATE, horodate_mise_en_rayon::date) AS duree_en_vente
+    FROM objet
+WHERE statut = 'en boutique'
+ORDER BY horodate_mise_en_rayon;
 
 
 -- Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?
-SELECT
+SELECT 
 FROM;
-
 
 -- Combien d'heures de bénévolat ont été consacrées à la réparation cette année ?
 SELECT
