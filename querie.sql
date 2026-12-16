@@ -14,7 +14,6 @@ SELECT  objet.nom,
 WHERE statut = 'en boutique'
 ORDER BY horodate_mise_en_rayon;
 
-
 -- Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?
 SELECT categorie, COUNT(*) AS "qte_vendu"
     FROM objet
@@ -28,7 +27,6 @@ SELECT SUM(horodate_sortie - horodate_entree) AS duree_totale_reparation
 WHERE horodate_entree 
     BETWEEN '2026-01-01' AND '2027-01-01';
 
-
 -- Quel est le taux de réussite des réparations, par bénévole et globalement ?
 SELECT  ROUND(AVG(reparation_check::int),2) * 100 AS reussite_global_pourcent, 
         benevole.prenom, 
@@ -39,7 +37,6 @@ SELECT  ROUND(AVG(reparation_check::int),2) * 100 AS reussite_global_pourcent,
             ON benevole.id = reparation.id_benevole
 GROUP BY benevole.id;
 
-
 -- Quelles personnes nous ont fait plus de trois dépôts ?
 SELECT client.nom, COUNT(collecte.id) AS "qte_depot"
     FROM client
@@ -48,9 +45,10 @@ GROUP BY client.nom
 HAVING COUNT(collecte.id) >= 3;
 
 
--- Quel poids total avons-nous détourné de la déchetterie (tout ce qui n'est pas recyclé) ?
-SELECT
-FROM;
+-- Quel poids total avons-nous détourné de la déchetterie ?
+SELECT ROUND(SUM(poids_gramme) / 1000.0, 2) AS dechet_kg
+FROM objet
+WHERE statut = 'recyclé';
 
 
 -- Quel est le taux de présence réelle sur nos ateliers ?
