@@ -44,24 +44,23 @@ SELECT client.nom, COUNT(collecte.id) AS "qte_depot"
 GROUP BY client.nom
 HAVING COUNT(collecte.id) >= 3;
 
-
 -- Quel poids total avons-nous détourné de la déchetterie ?
 SELECT ROUND(SUM(poids_gramme) / 1000.0, 2) AS dechet_kg
     FROM objet
 WHERE statut = 'recyclé';
-
 
 -- Quel est le taux de présence réelle sur nos ateliers ?
 SELECT ROUND(AVG(presence_atelier::int) * 100, 1) AS taux_presence
     FROM reserver
         JOIN atelier 
             ON atelier.id = reserver.id_atelier
-WHERE atelier.horodate_fin < CURRENT_TIMESTAMP;
-
+WHERE atelier.horodate_fin <= CURRENT_TIMESTAMP;
 
 -- Quels bénévoles ont la compétence « électricité » ?
-SELECT
-FROM;
+SELECT benevole.nom, libele
+    FROM benevole
+        JOIN competence ON competence.id_benevole = benevole.id
+WHERE libele = 'Électricité';
 
 
 -- Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?
