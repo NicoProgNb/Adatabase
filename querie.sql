@@ -1,0 +1,51 @@
+-- Combien d'objets avons-nous reçus le mois dernier, et quel poids total ?
+SELECT COUNT(num) AS "qte_objet", SUM(poids_gramme) / 100 AS "poids_kg"
+    FROM objet
+        JOIN collecte
+            ON collecte.id = objet.id_collecte
+WHERE horodate >= CURRENT_TIMESTAMP - INTERVAL '1 month';
+
+-- Quels objets sont actuellement en rayon, et depuis combien de temps ?
+SELECT
+FROM;
+
+
+-- Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?
+SELECT
+FROM;
+
+
+-- Combien d'heures de bénévolat ont été consacrées à la réparation cette année ?
+SELECT
+FROM;
+
+
+-- Quel est le taux de réussite des réparations, par bénévole et globalement ?
+SELECT
+FROM;
+
+
+-- Quelles personnes nous ont fait plus de trois dépôts ?
+SELECT
+FROM;
+
+
+-- Quel poids total avons-nous détourné de la déchetterie (tout ce qui n'est pas recyclé) ?
+SELECT
+FROM;
+
+
+-- Quel est le taux de présence réelle sur nos ateliers ?
+SELECT
+FROM;
+
+
+-- Quels bénévoles ont la compétence « électricité » ?
+SELECT
+FROM;
+
+
+-- Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?
+SELECT
+FROM;
+

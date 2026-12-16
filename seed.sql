@@ -8,7 +8,7 @@ INSERT INTO atelier (nom, horodate_debut, horodate_fin, nb_place_max) VALUES
 ('Upcycling textile',                '2027-01-16 14:00', '2027-01-16 17:00', 6);
 
 -- Vente
-INSERT INTO vente (horodate_vente, mode_paiement) VALUES
+INSERT INTO vente (horodate, mode_paiement) VALUES
 ('2026-09-19 11:15', 'carte bancaire'),
 ('2026-10-03 16:40', 'espèce'),
 ('2026-10-17 10:05', 'chèque'),
@@ -31,7 +31,7 @@ INSERT INTO client (nom, tel, adherent) VALUES
 ('Moreau',   '0612345610', TRUE);
 
 -- Collecte
-INSERT INTO collecte (type_collecte, horodate_collecte, id_client) VALUES
+INSERT INTO collecte (type, horodate, id_client) VALUES
 ('dépôt direct', '2026-09-02 10:00', 1),
 ('domicile',     '2026-09-08 14:30', 2),
 ('dépôt direct', '2026-09-22 11:00', NULL),
@@ -53,7 +53,7 @@ INSERT INTO benevole (nom, prenom, tel, mail, horodate_entree) VALUES
 ('Mercier',  'Hugo',   '0698765406', 'hugo.mercier@example.org',  '2026-02-14 09:00');
 
 -- Compétence
-INSERT INTO competence (libele_competence, id_benevole) VALUES
+INSERT INTO competence (libele, id_benevole) VALUES
 ('Électricité',   1),
 ('Électronique',  1),
 ('Menuiserie',    2),
@@ -115,7 +115,7 @@ INSERT INTO objet (nom, categorie, etat, poids_gramme, statut,
 ('Pull en laine',      'textile',        'bon état',      500, 'en boutique',    700, NULL, '2026-12-11 10:00', NULL, 10, NULL);
 
 -- Réparation (reparation_check : TRUE = réussie, FALSE = échec, NULL = en cours)
-INSERT INTO reparation (horodate_entree_reparation, horodate_sortie_reparation,
+INSERT INTO reparation (horodate_entree, horodate_sortie,
                         reparation_check, num_objet, id_benevole) VALUES
 ('2026-09-03 09:00', '2026-09-25 12:00', TRUE,   3, 1),  -- grille-pain
 ('2026-10-16 10:00', '2026-11-02 12:00', TRUE,  11, 6),  -- aspirateur
