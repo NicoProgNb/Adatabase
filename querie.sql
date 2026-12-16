@@ -64,6 +64,7 @@ WHERE libele = 'Électricité';
 
 
 -- Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?
-SELECT
-FROM;
-
+SELECT objet.nom, objet.categorie, horodate_mise_en_rayon
+    FROM objet
+WHERE statut = 'en boutique'
+      AND horodate_mise_en_rayon < CURRENT_TIMESTAMP - INTERVAL '6 months';
