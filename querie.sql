@@ -47,13 +47,16 @@ HAVING COUNT(collecte.id) >= 3;
 
 -- Quel poids total avons-nous détourné de la déchetterie ?
 SELECT ROUND(SUM(poids_gramme) / 1000.0, 2) AS dechet_kg
-FROM objet
+    FROM objet
 WHERE statut = 'recyclé';
 
 
 -- Quel est le taux de présence réelle sur nos ateliers ?
-SELECT
-FROM;
+SELECT ROUND(AVG(presence_atelier::int) * 100, 1) AS taux_presence
+    FROM reserver
+        JOIN atelier 
+            ON atelier.id = reserver.id_atelier
+WHERE atelier.horodate_fin < CURRENT_TIMESTAMP;
 
 
 -- Quels bénévoles ont la compétence « électricité » ?
