@@ -41,8 +41,11 @@ GROUP BY benevole.id;
 
 
 -- Quelles personnes nous ont fait plus de trois dépôts ?
-SELECT
-FROM;
+SELECT client.nom, COUNT(collecte.id) AS "qte_depot"
+    FROM client
+        JOIN collecte ON collecte.id_client = client.id
+GROUP BY client.nom
+HAVING COUNT(collecte.id) >= 3;
 
 
 -- Quel poids total avons-nous détourné de la déchetterie (tout ce qui n'est pas recyclé) ?
