@@ -14,14 +14,16 @@ ORDER BY horodate_mise_en_rayon;
 
 -- Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?
 SELECT categorie, COUNT(*) AS "qte_vendu"
-FROM objet
+    FROM objet
 WHERE statut = 'vendu'
 GROUP BY categorie
 ORDER BY qte_vendu DESC;
 
 -- Combien d'heures de bénévolat ont été consacrées à la réparation cette année ?
-SELECT
-FROM;
+SELECT SUM(horodate_sortie - horodate_entree) AS duree_totale_reparation
+    FROM reparation
+WHERE horodate_entree 
+    BETWEEN '2026-01-01' AND '2027-01-01';
 
 
 -- Quel est le taux de réussite des réparations, par bénévole et globalement ?
