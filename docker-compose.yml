@@ -14,6 +14,7 @@ services:
       - "5432:5432"
     volumes:
       - adatabase-data:/var/lib/postgresql/data
+      - ./migration_up.sql:/docker-entrypoint-migration_downdb.d/migration_down.sql:ro
 
 volumes:
   adatabase-data:
