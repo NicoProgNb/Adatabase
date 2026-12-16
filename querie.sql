@@ -1,12 +1,15 @@
 -- Combien d'objets avons-nous reçus le mois dernier, et quel poids total ?
-SELECT COUNT(objet.id) AS "qte_objet", ROUND(SUM(poids_gramme) / 1000.0, 2) AS "poids_kg"
+SELECT  COUNT(objet.id) AS "qte_objet", 
+        ROUND(SUM(poids_gramme) / 1000.0, 2) AS "poids_kg"
     FROM objet
         JOIN collecte
             ON collecte.id = objet.id_collecte
 WHERE horodate >= CURRENT_TIMESTAMP - INTERVAL '1 month';
 
 -- Quels objets sont actuellement en rayon, et depuis combien de temps ?
-SELECT objet.nom, horodate_mise_en_rayon, AGE(CURRENT_DATE, horodate_mise_en_rayon::date) AS duree_en_vente
+SELECT  objet.nom, 
+        horodate_mise_en_rayon, 
+        AGE(CURRENT_DATE, horodate_mise_en_rayon::date) AS duree_en_vente
     FROM objet
 WHERE statut = 'en boutique'
 ORDER BY horodate_mise_en_rayon;
@@ -27,10 +30,10 @@ WHERE horodate_entree
 
 
 -- Quel est le taux de réussite des réparations, par bénévole et globalement ?
-SELECT ROUND(AVG(reparation_check::int),2) * 100 AS reussite_pourcent
-    FROM reparation;
-
-SELECT benevole.prenom, benevole.nom, ROUND(AVG(reparation.reparation_check::int), 2) * 100 AS reussite_pourcent
+SELECT  ROUND(AVG(reparation_check::int),2) * 100 AS reussite_global_pourcent, 
+        benevole.prenom, 
+        benevole.nom, 
+        ROUND(AVG(reparation.reparation_check::int), 2) * 100 AS reussite_benevole_pourcent
     FROM reparation
         JOIN benevole 
             ON benevole.id = reparation.id_benevole
