@@ -27,8 +27,14 @@ WHERE horodate_entree
 
 
 -- Quel est le taux de réussite des réparations, par bénévole et globalement ?
-SELECT
-FROM;
+SELECT ROUND(AVG(reparation_check::int),2) * 100 AS reussite_pourcent
+    FROM reparation;
+
+SELECT benevole.prenom, benevole.nom, ROUND(AVG(reparation.reparation_check::int), 2) * 100 AS reussite_pourcent
+    FROM reparation
+        JOIN benevole 
+            ON benevole.id = reparation.id_benevole
+GROUP BY benevole.id;
 
 
 -- Quelles personnes nous ont fait plus de trois dépôts ?
