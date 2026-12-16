@@ -3,7 +3,10 @@
 -- ====================
 CREATE TYPE paiement AS ENUM ('carte bancaire', 'espèce', 'chèque');
 CREATE TYPE type_collecte AS ENUM ('dépôt direct', 'domicile');
+<<<<<<< HEAD
 CREATE TYPE competence_array AS ENUM ('couture', 'électricité', 'menuiserie', 'informatique', 'vente');
+=======
+>>>>>>> main
 CREATE TYPE categorie AS ENUM ('mobilier', 'électroménager', 'livre', 'vaisselle', 'textile', 'jouet', 'bricolage');
 CREATE TYPE etat AS ENUM ('bon état', 'à réparer', 'hors service');
 CREATE TYPE statut AS ENUM ('en réparation', 'en boutique', 'vendu','recyclé');
@@ -45,8 +48,12 @@ CREATE TABLE benevole (
     prenom              VARCHAR(50) NOT NULL,
     tel                 VARCHAR(10),
     mail                VARCHAR(80),
-    horodate_entree     TIMESTAMP NOT NULL,
-    competence_array    competences
+    horodate_entree     TIMESTAMP NOT NULL
+);
+
+CREATE TABLE competence (
+    libele_competence   VARCHAR(80) NOT NULL,
+    id_benevole         REFERENCES benevole(id_benevole)
 );
 
 CREATE TABLE animer (
