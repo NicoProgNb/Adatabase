@@ -3,6 +3,10 @@
 -- ====================
 CREATE TYPE paiement AS ENUM ('carte bancaire', 'espèce', 'chèque');
 CREATE TYPE type_collecte AS ENUM ('dépôt direct', 'domicile');
+<<<<<<< HEAD
+CREATE TYPE competence_array AS ENUM ('couture', 'électricité', 'menuiserie', 'informatique', 'vente');
+=======
+>>>>>>> main
 CREATE TYPE categorie AS ENUM ('mobilier', 'électroménager', 'livre', 'vaisselle', 'textile', 'jouet', 'bricolage');
 CREATE TYPE etat AS ENUM ('bon état', 'à réparer', 'hors service');
 CREATE TYPE statut AS ENUM ('en réparation', 'en boutique', 'vendu','recyclé');
